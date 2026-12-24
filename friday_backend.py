@@ -16,6 +16,7 @@ from PyQt5.QtCore import QTimer, QTime, QDate, Qt, pyqtSignal
 from time import time as t
 from threading import Lock
 from FridayUi import Ui_MainWindow
+from dotenv import load_dotenv
 import google.generativeai as genai
 from imagegen import image_bytes
 import pyautogui
@@ -30,7 +31,9 @@ engine.setProperty('rate', 160)
 speech_lock = Lock()
 
 # Setup generation con figuration and safety settings for Gemini AI
-genai.configure(api_key="AIzaSyCfCSEiSiig9Ono56l76o2qDMa_KpybFZE")
+genai.configure(api_key=os.getenv("GEMINI_API_KEY"))
+if not os.getenv("GEMINI_API_KEY"):
+    raise RuntimeError("GEMINI_API_KEY is missing. Set it in your environment or .env file.")
 
 # Setup generation configuration and safety settings for Gemini AI
 generation_config = {
